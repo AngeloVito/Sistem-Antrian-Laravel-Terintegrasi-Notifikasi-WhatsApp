@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('kode_loket', 1)->unique();
             $table->text('deskripsi')->nullable();
             $table->boolean('status_loket')->default(true);
-            $table->integer('kuota_layanan')->default(100);
+            $table->integer('kuota_layanan');
             $table->time('layanan_buka')->default('08:00:00');
             $table->time('layanan_tutup')->default('16:00:00');
             $table->timestamps();

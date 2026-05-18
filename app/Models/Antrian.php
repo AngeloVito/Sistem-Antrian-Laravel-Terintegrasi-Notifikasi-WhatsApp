@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Loket;
 
 class Antrian extends Model
 {
@@ -34,7 +35,7 @@ class Antrian extends Model
 
     public function loket()
     {
-        return $this->belongsTo(Loket::class);
+        return $this->belongsTo(Loket::class, 'id_loket');
     }
 
     public function notifikasi()

@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::create('antrians', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_loket')->constrained('lokets')->onDelete('cascades');
+            $table->foreignId('id_loket')->constrained('lokets')->onDelete('cascade');
             // Data Pengunjung
             $table->string('nama_pengunjung');
             $table->string('no_whatsapp_pengunjung', 12);
             // Data Antrian Pengunjung
-            $table->string('nomor_antrian', 10)->uniqeu(); // Format Nomor Antrian
+            $table->string('nomor_antrian', 10)->uniqeu(); // Format Nomor Antrian -> A001, B002, C003
             $table->integer('urutan_antrian');             // Urutan Nomor Antrian Pengunjung
             $table->date('tanggal_antrian');               // Tanggal Antrian
             // Status Antrian
@@ -28,10 +28,10 @@ return new class extends Migration
                 'Dilewati'
             ])->default('Menunggu');
             // Data untuk Tracking Antrian
-            $table->timestamps('waktu_registrasi')->useCurrent();
-            $table->timestamps('waktu_dipanggil')->nullable();
-            $table->timestamps('waktu_dilayani')->nullable();
-            $table->timestamps('waktu_selesai')->nullable();
+            $table->timestamp('waktu_registrasi')->useCurrent();
+            $table->timestamp('waktu_dipanggil')->nullable();
+            $table->timestamp('waktu_dilayani')->nullable();
+            $table->timestamp('waktu_selesai')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
