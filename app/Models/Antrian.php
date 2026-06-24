@@ -37,9 +37,4 @@ class Antrian extends Model
     {
         return $this->belongsTo(Loket::class, 'id_loket');
     }
-
-    public function notifikasi()
-    {
-        return $this->hasMany(NotifikasiLog::class);
-    }
 }
